@@ -1,0 +1,141 @@
+<style>
+    .organigrama-container {
+        font-family: 'Segoe UI', sans-serif;
+        position: relative;
+        background: #f4f7f6;
+        padding: 20px;
+        border-radius: 15px;
+        border: 2px solid #2D1B69;
+    }
+    .titulo-organigrama {
+        text-align: center;
+        background: #2D1B69;
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+    /* Simulación visual de organigrama */
+    .box {
+        border: 2px solid #1b5e20;
+        background: white;
+        padding: 10px;
+        width: 180px;
+        text-align: center;
+        margin: 10px auto;
+        border-radius: 5px;
+        position: relative;
+    }
+    .hotspot {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #e74c3c;
+        color: white;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-weight: bold;
+        line-height: 25px;
+        box-shadow: 0 0 10px rgba(231, 76, 60, 0.6);
+        animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+    .feedback-area {
+        display: none;
+        margin-top: 20px;
+        padding: 15px;
+        background: #fff;
+        border-left: 5px solid #7C3AED;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="organigrama-container">
+    <div class="titulo-organigrama">
+        <h3>Secretaría de Educación Departamental</h3>
+        <p>Haz clic en los números para analizar la estructura</p>
+    </div>
+
+    <div class="box">
+        <strong>Secretario de Educación</strong>
+        <div class="hotspot" onclick="mostrarPregunta(1)">1</div>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:50px;">
+        <div class="box">
+            Oficina de Planeación
+            <div class="hotspot" onclick="mostrarPregunta(2)">2</div>
+        </div>
+        <div class="box">
+            Oficina Jurídica
+            <div class="hotspot" onclick="mostrarPregunta(3)">3</div>
+        </div>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:20px;">
+        <div class="box">Subsecretaría de Calidad<div class="hotspot" onclick="mostrarPregunta(4)">4</div></div>
+        <div class="box">Subsecretaría Administrativa<div class="hotspot" onclick="mostrarPregunta(5)">5</div></div>
+        <div class="box">Atención al Ciudadano<div class="hotspot" onclick="mostrarPregunta(6)">6</div></div>
+    </div>
+
+    <div id="pantalla-interaccion" class="feedback-area">
+        <h4 id="pregunta-titulo"></h4>
+        <div id="opciones-lista"></div>
+        <p id="retro-texto" style="margin-top:10px; font-weight:bold;"></p>
+    </div>
+</div>
+
+<script>
+    const preguntas = {
+        1: {
+            t: "¿Qué principio de Fayol explica que el Secretario sea la máxima autoridad y que todos reporten hacia él?",
+            o: ["Unidad de Mando", "División del Trabajo", "Centralización"],
+            c: 0,
+            r: "¡Correcto! La Unidad de Mando asegura que cada subordinado reciba órdenes de un solo superior para evitar conflictos."
+        },
+        2: {
+            t: "La Oficina de Planeación define las metas del año escolar antes de ejecutarlas. ¿Qué autor fundamenta esto?",
+            o: ["Mayo", "Taylor (Planeación)", "Weber"],
+            c: 1,
+            r: "¡Exacto! Taylor propuso sustituir la improvisación por la ciencia mediante la planeación previa de las tareas."
+        },
+        3: {
+            t: "La Oficina Jurídica se asegura de que todo contrato siga la ley escrita. ¿Qué teoría respalda este rigor?",
+            o: ["Burocracia (Weber)", "Relaciones Humanas", "Administración Científica"],
+            c: 0,
+            r: "¡Muy bien! Weber destaca el carácter legal de las normas y reglamentos como base de la eficiencia burocrática."
+        }
+        // Se pueden añadir los 10 puntos siguiendo este patrón
+    };
+
+    function mostrarPregunta(id) {
+        const area = document.getElementById('pantalla-interaccion');
+        const p = preguntas[id];
+        area.style.display = 'block';
+        document.getElementById('pregunta-titulo').innerText = p.t;
+        let htmlOpciones = "";
+        p.o.forEach((opt, index) => {
+            htmlOpciones += `<button onclick="validarRespuesta(${id}, ${index})" style="margin:5px; padding:8px; cursor:pointer;">${opt}</button>`;
+        });
+        document.getElementById('opciones-lista').innerHTML = htmlOpciones;
+        document.getElementById('retro-texto').innerText = "";
+    }
+
+    function validarRespuesta(id, idx) {
+        const p = preguntas[id];
+        const r = document.getElementById('retro-texto');
+        if(idx === p.c) {
+            r.innerText = p.r;
+            r.style.color = "green";
+        } else {
+            r.innerText = "Respuesta incorrecta. Revisa los principios de la escuela clásica y burocrática.";
+            r.style.color = "red";
+        }
+    }
+</script>
